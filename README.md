@@ -4,6 +4,9 @@
   2. Add a square logo at assets/logo.png and a screenshot at assets/screenshot.png.
   3. Fill in the build steps in .github/workflows/release.yml.
   4. Set the repo description and topics on GitHub, and delete sections that don't apply.
+  5. Update the copyright year in LICENSE.
+  6. Create the label the release notes use to leave out a PR (labels aren't copied from templates):
+     gh label create skip-changelog --color ededed --description "Leave this pull request out of the release notes"
 -->
 
 <p align="center">

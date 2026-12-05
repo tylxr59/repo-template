@@ -23,6 +23,13 @@ jobs:
     env:
       RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
     steps:
+      - name: Check release tag
+        run: |
+          case "$RELEASE_TAG" in
+            v*) ;;
+            *) echo "::error::Release tag must start with v, got '$RELEASE_TAG'"; exit 1 ;;
+          esac
+
       - name: Check out tagged source
         uses: actions/checkout@v7
         with:
